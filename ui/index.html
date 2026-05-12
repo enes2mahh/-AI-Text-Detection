@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Text Detection — BIM432 NLP Project</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="nav-brand">🧠 AI Text Detection</div>
+  <div class="nav-links">
+    <a href="#hero" class="active">Home</a>
+    <a href="#team">Team</a>
+    <a href="#results">Results</a>
+    <a href="#detector">Demo</a>
+    <a href="#methodology">Methodology</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="badge">📚 BIM432 — Natural Language Processing · April 2026</div>
+    <h1>AI-Generated Text Detection</h1>
+    <p class="hero-subtitle">A machine learning pipeline for detecting AI-generated text using TF-IDF, GloVe, and DistilBERT features with SVM, XGBoost, and Neural Network classifiers.</p>
+    
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-value">487K</div>
+        <div class="stat-label">Dataset Size</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">99.75%</div>
+        <div class="stat-label">Best Accuracy</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Models</div>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#results" class="btn btn-primary">📊 View Results</a>
+      <a href="#detector" class="btn btn-secondary">🔍 Try Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEAM ===== -->
+<section class="section" id="team">
+  <div class="section-header">
+    <h2>👥 Project Team</h2>
+    <p>BIM432 Natural Language Processing Course Project</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">E</div>
+      <div class="team-name">Enes Elhovete</div>
+      <div class="team-id">030722060</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">A</div>
+      <div class="team-name">Amr Acar</div>
+      <div class="team-id">030722108</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">M</div>
+      <div class="team-name">Mohamad Alhamoud</div>
+      <div class="team-id">030721079</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESULTS ===== -->
+<section class="section" id="results">
+  <div class="section-header">
+    <h2>📊 Model Results</h2>
+    <p>Performance comparison of all three trained models on the 73K test set</p>
+  </div>
+
+  <!-- Model Cards -->
+  <div class="models-grid">
+    <div class="card model-card best">
+      <div class="model-header">
+        <span class="model-icon svm">⚡</span>
+        <div>
+          <div class="model-name">Linear SVM</div>
+          <div class="model-sub">TF-IDF (5000-dim)</div>
+        </div>
+      </div>
+      <div class="model-metrics">
+        <div class="metric"><span class="metric-label">Accuracy</span><span class="metric-val blue">99.75%</span></div>
+        <div class="metric"><span class="metric-label">Precision</span><span class="metric-val green">99.74%</span></div>
+        <div class="metric"><span class="metric-label">Recall</span><span class="metric-val purple">99.57%</span></div>
+        <div class="metric"><span class="metric-label">F1</span><span class="metric-val cyan">0.9966</span></div>
+        <div class="metric"><span class="metric-label">AUC-ROC</span><span class="metric-val orange">0.9999</span></div>
+      </div>
+      <div class="acc-bar"><div class="acc-fill svm" data-accuracy="99.75"></div></div>
+    </div>
+
+    <div class="card model-card">
+      <div class="model-header">
+        <span class="model-icon xgb">🌲</span>
+        <div>
+          <div class="model-name">XGBoost</div>
+          <div class="model-sub">GloVe (300-dim)</div>
+        </div>
+      </div>
+      <div class="model-metrics">
+        <div class="metric"><span class="metric-label">Accuracy</span><span class="metric-val blue">96.91%</span></div>
+        <div class="metric"><span class="metric-label">Precision</span><span class="metric-val green">97.41%</span></div>
+        <div class="metric"><span class="metric-label">Recall</span><span class="metric-val purple">94.22%</span></div>
+        <div class="metric"><span class="metric-label">F1</span><span class="metric-val cyan">0.9579</span></div>
+        <div class="metric"><span class="metric-label">AUC-ROC</span><span class="metric-val orange">0.9957</span></div>
+      </div>
+      <div class="acc-bar"><div class="acc-fill xgb" data-accuracy="96.91"></div></div>
+    </div>
+
+    <div class="card model-card">
+      <div class="model-header">
+        <span class="model-icon nn">🧠</span>
+        <div>
+          <div class="model-name">Neural Network</div>
+          <div class="model-sub">DistilBERT (768-dim)</div>
+        </div>
+      </div>
+      <div class="model-metrics">
+        <div class="metric"><span class="metric-label">Accuracy</span><span class="metric-val blue">99.16%</span></div>
+        <div class="metric"><span class="metric-label">Precision</span><span class="metric-val green">99.39%</span></div>
+        <div class="metric"><span class="metric-label">Recall</span><span class="metric-val purple">98.34%</span></div>
+        <div class="metric"><span class="metric-label">F1</span><span class="metric-val cyan">0.9886</span></div>
+        <div class="metric"><span class="metric-label">AUC-ROC</span><span class="metric-val orange">0.9996</span></div>
+      </div>
+      <div class="acc-bar"><div class="acc-fill nn" data-accuracy="99.16"></div></div>
+    </div>
+  </div>
+
+  <!-- Figures -->
+  <div class="figures-grid" style="margin-top: 2.5rem;">
+    <div class="card figure-card">
+      <img src="../results/figures/NLP_PRJ_Confusion_Matrix.png" alt="Confusion Matrices">
+      <div class="fig-cap">Confusion Matrices — All 3 Models</div>
+    </div>
+    <div class="card figure-card">
+      <img src="../results/figures/NLP_PRJ_ROC_chart.png" alt="ROC Curves">
+      <div class="fig-cap">ROC Curves — AUC Comparison</div>
+    </div>
+    <div class="card figure-card">
+      <img src="../results/figures/NLP_PRJ_TF-IDF_word_weight.png" alt="Feature Importance">
+      <div class="fig-cap">Top 20 AI-Indicator Words (TF-IDF)</div>
+    </div>
+    <div class="card figure-card">
+      <img src="../results/figures/NLP_class_distribution.png" alt="Class Distribution">
+      <div class="fig-cap">Dataset Class Distribution</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DEMO DETECTOR ===== -->
+<section class="section" id="detector">
+  <div class="section-header">
+    <h2>🔍 Live Demo</h2>
+    <p>Try the heuristic text analyzer — paste any text to check if it looks AI-generated</p>
+  </div>
+  <div class="detector-box">
+    <div class="det-left card">
+      <textarea id="det-input" placeholder="Paste or type text here to analyze..."></textarea>
+      <div class="det-footer">
+        <span id="char-count" class="char-info">0 words</span>
+        <div class="det-btns">
+          <button class="sample-btn" id="sample-ai">📝 AI Sample</button>
+          <button class="sample-btn" id="sample-human">✍️ Human Sample</button>
+        </div>
+      </div>
+      <div class="det-actions">
+        <button class="btn btn-primary" id="analyze-btn">🔍 Analyze</button>
+        <button class="btn btn-secondary" id="clear-btn">Clear</button>
+      </div>
+    </div>
+    <div class="det-right card" id="result-area">
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">🔍</div>
+        <p>Enter text and click <strong>Analyze</strong></p>
+      </div>
+      <div id="result-panel" class="hidden">
+        <div class="result-verdict-wrap">
+          <div class="result-label">RESULT</div>
+          <div class="result-verdict" id="verdict">—</div>
+        </div>
+        <div class="conf-ring">
+          <svg width="110" height="110" viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="50"/>
+            <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314"/>
+          </svg>
+          <div class="conf-text">
+            <span class="conf-val" id="conf-val">—</span>
+            <span class="conf-label">confidence</span>
+          </div>
+        </div>
+        <div class="indicators">
+          <div class="ind"><span class="ind-name">Words</span><span class="ind-val" id="ind-words">—</span></div>
+          <div class="ind"><span class="ind-name">Sentences</span><span class="ind-val" id="ind-sentences">—</span></div>
+          <div class="ind"><span class="ind-name">AI signals</span><span class="ind-val" id="ind-ai">—</span></div>
+          <div class="ind"><span class="ind-name">Human signals</span><span class="ind-val" id="ind-human">—</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== METHODOLOGY ===== -->
+<section class="section" id="methodology">
+  <div class="section-header">
+    <h2>⚙️ Methodology</h2>
+    <p>Pipeline overview and feature extraction details</p>
+  </div>
+
+  <!-- Pipeline -->
+  <div class="card pipeline-card">
+    <div class="pipeline">
+      <div class="pipe-step"><div class="pipe-icon">📥</div><div class="pipe-title">Load Data</div><div class="pipe-desc">487K texts</div></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><div class="pipe-icon">✂️</div><div class="pipe-title">Truncate</div><div class="pipe-desc">256 words</div></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><div class="pipe-icon">📊</div><div class="pipe-title">Split</div><div class="pipe-desc">70/15/15</div></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><div class="pipe-icon">🔬</div><div class="pipe-title">Features</div><div class="pipe-desc">TF-IDF·GloVe·BERT</div></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><div class="pipe-icon">🤖</div><div class="pipe-title">Train</div><div class="pipe-desc">SVM·XGB·NN</div></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><div class="pipe-icon">📈</div><div class="pipe-title">Evaluate</div><div class="pipe-desc">Metrics</div></div>
+    </div>
+  </div>
+
+  <!-- Method Table -->
+  <div class="card" style="margin-top:1.5rem; overflow-x:auto;">
+    <table class="method-table">
+      <thead><tr><th>Feature Method</th><th>Type</th><th>Dims</th><th>Memory</th><th>Time</th><th>Best Model</th><th>Accuracy</th></tr></thead>
+      <tbody>
+        <tr><td><strong>TF-IDF</strong></td><td>Sparse</td><td>5,000</td><td>226 MB</td><td>~3 min</td><td>Linear SVM</td><td class="green"><strong>99.75%</strong></td></tr>
+        <tr><td><strong>GloVe</strong></td><td>Dense</td><td>300</td><td>819 MB</td><td>~5 min</td><td>XGBoost</td><td class="orange">96.91%</td></tr>
+        <tr><td><strong>DistilBERT</strong></td><td>Contextual</td><td>768</td><td>1.5 GB</td><td>~37 min</td><td>Neural Net</td><td class="purple">99.16%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Dataset Stats -->
+  <div class="stats-row" style="margin-top:1.5rem;">
+    <div class="card stat-box"><div class="sb-num blue">487,235</div><div class="sb-label">Total Texts</div></div>
+    <div class="card stat-box"><div class="sb-num green">305,797</div><div class="sb-label">Human (62.8%)</div></div>
+    <div class="card stat-box"><div class="sb-num red">181,438</div><div class="sb-label">AI (37.2%)</div></div>
+    <div class="card stat-box"><div class="sb-num purple">341,063</div><div class="sb-label">Train (70%)</div></div>
+  </div>
+
+  <!-- Key Findings -->
+  <div class="findings-grid" style="margin-top:1.5rem;">
+    <div class="card finding">
+      <h3>💡 Key Finding</h3>
+      <p>Linear SVM with TF-IDF (99.75%) outperforms the deep learning Neural Network (99.16%) — simpler models win when features are highly discriminative.</p>
+    </div>
+    <div class="card finding">
+      <h3>🔑 AI Indicators</h3>
+      <p>Top words: "additionally", "furthermore", "moreover", "importantly", "significantly" — AI uses formal transitional phrases more than humans.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <p>🧠 AI-Generated Text Detection — BIM432 NLP Course Project · April 2026</p>
+  <p>Enes Elhovete · Amr Acar · Mohamad Alhamoud</p>
+  <p style="margin-top:6px;"><a href="https://github.com/amrAjhar/NLP-project" target="_blank">GitHub Repository</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
