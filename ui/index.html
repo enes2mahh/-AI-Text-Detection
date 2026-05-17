@@ -165,8 +165,34 @@
 <section class="section" id="detector">
   <div class="section-header">
     <h2>🔍 Live Demo</h2>
-    <p>Try the heuristic text analyzer — paste any text to check if it looks AI-generated</p>
+    <p>Choose a model, then paste any text to check if it looks AI-generated</p>
   </div>
+
+  <!-- Model Selector -->
+  <div class="model-selector">
+    <button class="model-sel-btn active" data-model="svm">
+      <span class="ms-icon">⚡</span>
+      <div class="ms-info">
+        <div class="ms-name">Linear SVM</div>
+        <div class="ms-sub">TF-IDF · 99.75% · 🏆 Best</div>
+      </div>
+    </button>
+    <button class="model-sel-btn" data-model="xgb">
+      <span class="ms-icon">🌲</span>
+      <div class="ms-info">
+        <div class="ms-name">XGBoost</div>
+        <div class="ms-sub">GloVe · 96.91%</div>
+      </div>
+    </button>
+    <button class="model-sel-btn" data-model="nn">
+      <span class="ms-icon">🧠</span>
+      <div class="ms-info">
+        <div class="ms-name">Neural Network</div>
+        <div class="ms-sub">DistilBERT · 99.16%</div>
+      </div>
+    </button>
+  </div>
+
   <div class="detector-box">
     <div class="det-left card">
       <textarea id="det-input" placeholder="Paste or type text here to analyze..."></textarea>
@@ -202,11 +228,12 @@
             <span class="conf-label">confidence</span>
           </div>
         </div>
+        <div class="result-model-badge" id="result-model-badge"></div>
         <div class="indicators">
           <div class="ind"><span class="ind-name">Words</span><span class="ind-val" id="ind-words">—</span></div>
           <div class="ind"><span class="ind-name">Sentences</span><span class="ind-val" id="ind-sentences">—</span></div>
-          <div class="ind"><span class="ind-name">AI signals</span><span class="ind-val" id="ind-ai">—</span></div>
-          <div class="ind"><span class="ind-name">Human signals</span><span class="ind-val" id="ind-human">—</span></div>
+          <div class="ind"><span class="ind-name" id="ind-sig1-name">AI signals</span><span class="ind-val" id="ind-ai">—</span></div>
+          <div class="ind"><span class="ind-name" id="ind-sig2-name">Human signals</span><span class="ind-val" id="ind-human">—</span></div>
         </div>
       </div>
     </div>
